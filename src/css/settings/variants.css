@@ -1,0 +1,2 @@
+/* The current page in a navigation: current:text-primary on the element that carries aria-current. */
+@custom-variant current (&[aria-current="page"]);

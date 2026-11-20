@@ -1,25 +1,24 @@
 @import "tailwindcss";
 
-/* WooCommerce */
+/* Settings — plugins, design tokens, custom variants */
+@import "./settings/plugins.css";
+@import "./settings/theme.css";
+@import "./settings/variants.css";
+
+/* Base — bare elements, no classes */
+@import "./base/forms.css";
+@import "./base/accessibility.css";
+
+/* Components — the theme's reusable classes */
+@import "./components/button.css";
+
+/* Utilities */
+@import "./utilities/container.css";
+
+/* WooCommerce — markup the theme doesn't own */
+@import "./woocommerce/form-row.css";
+@import "./woocommerce/notices.css";
+@import "./woocommerce/account.css";
 @import "./woocommerce/shop-filters.css";
 @import "./woocommerce/shop-loop.css";
 @import "./woocommerce/minicart.css";
-
-/* Plugins */
-@plugin "@tailwindcss/forms";
-@plugin "@tailwindcss/typography";
-@plugin "@tailwindcss/aspect-ratio";
-@plugin "tailwindcss-debug-screens";
-
-@theme {
-	--font-primary: var(--font-sans);
-	--color-primary: #6366f1;
-	--color-secondary: #e2001a;
-}
-
-/* The current page in a navigation: current:text-primary on the element that carries aria-current. */
-@custom-variant current (&[aria-current="page"]);
-
-@utility container {
-	@apply mx-auto px-8;
-}

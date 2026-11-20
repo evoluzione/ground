@@ -1,0 +1,45 @@
+/* -------------------------------------------------------------------------
+   Form fields — every form on the site (WooCommerce, Contact Form 7,
+   search, comments). @tailwindcss/forms already resets them; this only
+   brings them to the theme's colours. Width and layout belong to each
+   form's own file: a global width would break inline fields (search,
+   quantity) and labels next to checkboxes.
+
+   :root raises the specificity above the plugin's, which is printed later
+   in the same layer and styles textarea/select by tag alone. It only
+   matters inside `base`: utilities in the markup and the unlayered
+   WooCommerce files still win, because layers come before specificity.
+   ------------------------------------------------------------------------- */
+@layer base {
+	:root
+		:is(
+			[type="text"],
+			[type="email"],
+			[type="password"],
+			[type="tel"],
+			[type="number"],
+			[type="search"],
+			[type="url"],
+			[type="date"],
+			textarea,
+			select
+		) {
+		@apply rounded border-gray-300 focus:border-primary focus:ring-primary;
+	}
+
+	:root :is([type="checkbox"], [type="radio"]) {
+		@apply cursor-pointer border-gray-300 text-primary focus:ring-primary;
+	}
+
+	:root [type="checkbox"] {
+		@apply rounded;
+	}
+
+	/* A submit input is always a form's submission, never an interface
+	   control: it looks like the theme's button everywhere (Contact Form 7,
+	   search, comments). <button> is left alone — the theme uses it for
+	   menus, the cart and the announcement bar too. */
+	input[type="submit"] {
+		@apply button;
+	}
+}

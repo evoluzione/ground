@@ -1,0 +1,20 @@
+/* -------------------------------------------------------------------------
+   Button — `.button` is also WooCommerce's own class (submit buttons,
+   "View cart", account actions), so its markup is styled without @apply.
+   A @utility rather than a class in @layer components, so markup we don't
+   own can take it with `@apply button` (input[type="submit"] in
+   base/forms.css) and it works with variants (`md:button`). WooCommerce
+   adds `.loading` while an AJAX request runs.
+
+   @source inline: a utility only reaches the CSS when Tailwind finds its
+   name in the theme's files, and WooCommerce prints `.button` from its own.
+   ------------------------------------------------------------------------- */
+@source inline("button");
+
+@utility button {
+	@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded border border-primary bg-primary px-5 py-2.5 text-center font-medium text-white no-underline transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50;
+
+	&.loading {
+		@apply pointer-events-none opacity-50;
+	}
+}

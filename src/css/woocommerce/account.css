@@ -1,0 +1,15 @@
+/* -------------------------------------------------------------------------
+   My account — logged out: login and, when "Allow customers to create an
+   account on the My account page" is on, registration next to it
+   (#customer_login). With registration off WooCommerce prints the login
+   form alone, without the columns.
+   ------------------------------------------------------------------------- */
+#customer_login {
+	@apply grid gap-12 md:grid-cols-2;
+}
+#customer_login h2 {
+	@apply mt-0;
+}
+.woocommerce-form-login__rememberme {
+	@apply mb-4 flex;
+}

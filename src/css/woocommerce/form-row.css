@@ -1,0 +1,27 @@
+/* -------------------------------------------------------------------------
+   WooCommerce forms — `.form-row` is the same markup in login, register,
+   lost password, account details, addresses and checkout:
+   p.form-row > label + input.input-text. The fields' look comes from
+   base/forms.css and the submit from the button utility (components/button.css); this is only
+   layout.
+   ------------------------------------------------------------------------- */
+.woocommerce .form-row {
+	@apply my-0 mb-4;
+}
+.woocommerce .form-row label:not(.woocommerce-form__label-for-checkbox) {
+	@apply mb-1 block text-sm font-medium;
+}
+.woocommerce .form-row .required {
+	@apply text-danger no-underline;
+}
+.woocommerce .form-row .input-text,
+.woocommerce .form-row textarea,
+.woocommerce .form-row select {
+	@apply w-full;
+}
+.woocommerce-form__label-for-checkbox {
+	@apply inline-flex cursor-pointer items-center gap-2;
+}
+.woocommerce-privacy-policy-text {
+	@apply text-sm text-gray-500;
+}

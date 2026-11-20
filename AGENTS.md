@@ -89,7 +89,7 @@ Opt-in via `ENABLE_WOOCOMMERCE`. Key points if touching commerce code:
 
 Two independent build tools, both outputting into `assets/` (git-ignored build output, not source):
 
-- **CSS**: Tailwind v4 CLI compiles `src/css/app.css` → `assets/css/ground-styles.min.css`. Markup the theme renders carries Tailwind utilities in place; only markup it doesn't own (WooCommerce's) is styled by selector with `@apply`, one file per component in `src/css/woocommerce/`, imported by `app.css`.
+- **CSS**: Tailwind v4 CLI compiles `src/css/app.css` → `assets/css/ground-styles.min.css`. `app.css` holds only imports, no rules: `settings/` (plugins, `@theme`, custom variants), `base/` (bare elements: form fields, `.screen-reader-text`), `components/` (the `button` utility, which is also WooCommerce's `.button` and what `input[type="submit"]` applies), `utilities/`, `woocommerce/`. Markup the theme renders carries Tailwind utilities in place; only markup it doesn't own (WooCommerce's) is styled by selector with `@apply`, one file per component in `src/css/woocommerce/`. Field colours are global (`base/forms.css`); width and layout belong to each form's own file (`woocommerce/form-row.css`).
 - **JS**: Vite (`vite.config.js`, using `rolldownOptions`) bundles `src/js/app.js` → `assets/js/ground-scripts.min.js`, with dynamic-imported chunks (e.g. `utilities/toggle.js` is only loaded when `.js-toggle` exists in the DOM — follow this lazy-import pattern for optional JS behaviors).
 - `browser-sync` proxies `localhost:8080` and reloads on CSS/PHP/JS changes — this is what `npm run dev` drives alongside the two watchers.
 - Both are registered/enqueued through `config/assets.php`, not `wp_enqueue_*` calls in template code.

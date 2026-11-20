@@ -1,0 +1,24 @@
+/* -------------------------------------------------------------------------
+   WooCommerce notices — errors, confirmations and information on every
+   WooCommerce page. Errors come as a list (one item per field), the others
+   as a single block, sometimes with a `.button` ("View cart"). Each
+   background is its border colour at 10%, so the notices follow the
+   tokens in settings/theme.css.
+   ------------------------------------------------------------------------- */
+.woocommerce-error,
+.woocommerce-message,
+.woocommerce-info {
+	@apply my-0 mb-6 flex list-none flex-wrap items-center justify-between gap-3 rounded border-l-4 p-4 text-sm;
+}
+.woocommerce-error {
+	@apply flex-col items-start border-danger bg-danger/10;
+}
+.woocommerce-error li {
+	@apply my-0 pl-0;
+}
+.woocommerce-message {
+	@apply border-success bg-success/10;
+}
+.woocommerce-info {
+	@apply border-primary bg-primary/10;
+}

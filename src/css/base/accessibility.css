@@ -1,0 +1,6 @@
+/* WordPress's visually hidden text (core, WooCommerce and plugins print it). */
+@layer base {
+	.screen-reader-text {
+		@apply sr-only;
+	}
+}

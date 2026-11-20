@@ -43,8 +43,8 @@
 	@apply flex shrink-0 gap-3 px-5 pb-5;
 }
 .mini-cart-panel .woocommerce-mini-cart__buttons .button {
-	@apply flex-1 rounded bg-gray-100 px-4 py-3 text-center text-sm font-medium transition-opacity hover:opacity-90;
+	@apply flex-1 rounded border-gray-100 bg-gray-100 px-4 py-3 text-center text-sm font-medium text-gray-900 transition-opacity hover:opacity-90;
 }
 .mini-cart-panel .woocommerce-mini-cart__buttons .button.checkout {
-	@apply bg-primary text-white;
+	@apply border-primary bg-primary text-white;
 }

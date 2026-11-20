@@ -1,0 +1,14 @@
+@theme {
+	--font-primary: var(--font-sans);
+
+	/* Brand */
+	--color-primary: #6366f1;
+	--color-secondary: #e2001a;
+
+	/* Feedback — errors, confirmations. Meaning, not brand: they stay
+	   red/green when the brand colours change. Literal values (Tailwind's
+	   red-600 / green-600): a var() to the palette would point to a variable
+	   Tailwind only prints when a utility uses it. */
+	--color-danger: oklch(57.7% 0.245 27.325);
+	--color-success: oklch(62.7% 0.194 149.214);
+}
