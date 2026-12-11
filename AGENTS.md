@@ -36,7 +36,7 @@ There are no automated PHP/JS tests in this repo; validate changes by loading th
 
 Idempotent: installs WordPress fresh only if the DB is empty, otherwise just realigns URLs/plugins. Driven entirely by `.env`:
 
-- **Base plugins** (always, free): Query Monitor, Yoast SEO, Contact Form 7, WebP Uploads, FluentSMTP.
+- **Base plugins** (always, free): Query Monitor, Yoast SEO, Contact Form 7, FluentSMTP.
 - **Toggles**: `ENABLE_WOOCOMMERCE`, `ENABLE_WPML` (a plugin installs only if its toggle is on AND it's free or its license key is set). WPML add-ons (WooCommerce Multilingual, ACF Multilingual, CF7 Multilingual) activate automatically by dependency.
 - **`ENABLE_SEED`**: imports the theme's own demo fixtures (`.docker/seed.php` — catalog products/taxonomy/menus/front page/announcement bar messages) plus official WP core/theme test data (`.docker/seed/*.xml`), guarded by a one-time `ground_seed_done` option. `.docker/seed-reset.php` reverses it.
 - To change which plugins/versions get installed, edit `.docker/provision.sh` directly.
@@ -97,6 +97,7 @@ Two independent build tools, both outputting into `assets/` (git-ignored build o
 ### Images
 
 - `config/media.php` (`media.sizes`) holds the four core slots at WordPress defaults plus **cropped families named by ratio and step** (`1-1-small`, `16-9-large`…): one family per ratio the design uses, one step per real box at the Lighthouse presets (412×1.75, 1350×1) plus the 2x. Core registers `1536x1536`/`2048x2048` itself.
+- Format and quality are code, not a plugin: `media.output_formats` (upload type → saved type, JPEG and PNG to WebP; GIF stays out) feeds core's `image_editor_output_format` filter and `media.quality` feeds `wp_editor_set_quality`, both in `inc/theme-support.php`. Core (checked on 7.0) saves the main file and every size in WebP and keeps the upload as `original_image`; where GD/Imagick can't write WebP it falls back to the upload's own format. Not retroactive: `wp media regenerate`. No Modern Image Formats plugin: its AVIF default and its options live in the database, so they would not follow the theme to a production site.
 - Cropping happens on the server. A template requests the step closest to its box (`size`) and **always passes `attr['sizes']`** with the real box width per breakpoint: WordPress builds the srcset from the whole family (every subsize with the same ratio), and its default `sizes` would pick a file far too large. `aspect-* object-cover` classes stay as a visual safety net for uploads too small to be cropped.
 - A ratio that changes per breakpoint is a hand-written `<picture>`: a `<source>` with `wp_get_attachment_image_srcset( $id, '16-9-large' )` and its own `sizes`, then `ground_image()` with the mobile family as the `<img>`.
 - `ground_image()` is a thin wrapper over `wp_get_attachment_image()` / `get_the_post_thumbnail()`: it never computes ratios, rewrites `sizes` or forces `loading` (core decides eager/lazy and `fetchpriority`).

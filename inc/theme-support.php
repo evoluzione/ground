@@ -111,11 +111,17 @@ function ground_register_thumbnails() {
 		$content_width = ground_config( 'media.content_width' );
 	}
 
-	// Sets compression quality for every output format, WebP included — after
-	// Modern Image Formats, which pins WebP to its own value at priority 10.
+	// Format every generated size is saved in, by the upload's own type (core,
+	// since 5.8). The upload itself stays as it was sent; if the server's GD or
+	// Imagick can't write the format, core falls back to the original's.
+	add_filter( 'image_editor_output_format', function ( $formats ) {
+		return array_merge( $formats, ground_config( 'media.output_formats' ) );
+	} );
+
+	// Sets compression quality for every output format, WebP included.
 	add_filter( 'wp_editor_set_quality', function ( $arg ) {
 		return ground_config( 'media.quality' );
-	}, 20 );
+	} );
 
 }
 

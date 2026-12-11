@@ -15,7 +15,7 @@ is_on() { case "$(echo "${1:-}" | tr 'A-Z' 'a-z')" in 1|true|yes|on) return 0 ;;
 WP_LOCALE="${WP_LOCALE:-it_IT}"
 
 # Boilerplate base plugins (free, on every site).
-BASE_PLUGINS="query-monitor wordpress-seo contact-form-7 webp-uploads fluent-smtp"
+BASE_PLUGINS="query-monitor wordpress-seo contact-form-7 fluent-smtp"
 
 # WooCommerce is free but opt-in per project, via ENABLE_WOOCOMMERCE.
 if is_on "$ENABLE_WOOCOMMERCE"; then
@@ -58,14 +58,6 @@ for p in $BASE_PLUGINS; do
   wp plugin is-installed "$p" >/dev/null 2>&1 || wp plugin install "$p" || { echo "   ! install of $p failed"; continue; }
   wp plugin activate "$p" >/dev/null 2>&1 && echo "   • $p active" || echo "   ! $p not activated"
 done
-
-# Modern Image Formats (webp-uploads) defaults to AVIF. It compresses better than
-# WebP but decodes slower, and decode time lands inside LCP on low-end devices —
-# so the boilerplate pins WebP. The JPEG fallback is pinned off too: its default
-# follows html5 'picture' theme support, so it would silently start doubling
-# every upload the day the theme opts into that.
-wp option update perflab_modern_image_format webp >/dev/null && echo "   • image output format: webp"
-wp option update perflab_generate_webp_and_jpeg 0 >/dev/null
 
 # WooCommerce ships with US defaults (USD, lbs, in, "$1,234.56"), no tax/shipping/
 # payment configured, and — since the "Launch your store" feature (8.6+) — a

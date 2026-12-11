@@ -1,9 +1,13 @@
 <?php
 return [
 	'placeholder_url' => GROUND_TEMPLATE_DIRECTORY_URI . '/assets/img/placeholder.svg',
-	'quality' => 78, // Every generated size, WebP included: keeps a 1024px hero under Lighthouse's 1/6 byte-per-pixel rule.
-	// Widest a piece of content can be: the Tailwind container at 2xl, 1536px minus
-	// twice its px-8. Sizes oEmbeds and caps the width 'large' reports in markup.
+	'quality' => 78, // Keeps a 1024px hero under Lighthouse's 1/6 byte-per-pixel limit.
+	// Output format per source format. No GIF (animation lost), no AVIF (slow to decode).
+	'output_formats' => [
+		'image/jpeg' => 'image/webp',
+		'image/png' => 'image/webp',
+	],
+	// Widest content column (2xl container minus its px-8): caps oEmbeds and the width 'large' reports.
 	'content_width' => 1472,
 	'sanitize_file_name' => true,
 	'icon_set' => 'lucide',
